@@ -1,0 +1,113 @@
+/* Theme Name: DoChris
+Author: ChriSM
+Author URI: NumTem
+Description: OTema da Hora
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ */
+/*
+Theme Name: Meu Tema 8-Bit
+Theme URI: https://seusite.com.br/
+Author: Seu Nome ou Empresa
+Description: Um tema com estilo retrô 8-Bit.
+Version: 1.0
+Tags: pixel-art, retro, 8-bit
+*/
+
+/* --- VARIÁVEIS DE CORES 8-BIT --- */
+/* Limite-se a poucas cores primárias, como em jogos antigos (NES/GameBoy) */
+:root {
+  --color-background: #000000; /* Preto sólido */
+  --color-text: #FFFFFF;       /* Branco sólido */
+  --color-primary: #FF00FF;    /* Magenta/Roxo (para links e botões) */
+  --color-secondary: #00FFFF;  /* Ciano/Azul claro (para destaques) */
+  --color-border: #888888;     /* Cinza médio */
+}
+
+/* --- 1. FONTE PIXELIZADA --- */
+
+/* É ESSENCIAL usar uma fonte que simule pixels. 
+ Você precisará importar uma fonte 8-bit (como 'Press Start 2P' ou 'Pixelify Sans')
+ via Google Fonts ou hospedagem local no seu functions.php. */
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  /* Se você tiver a fonte, inclua-a aqui: */
+  /* font-family: 'Press Start 2P', monospace; */
+  font-family: 'Courier New', monospace; /* Fallback padrão que parece "computadorizado" */
+  font-size: 16px; /* Tamanho base, ajuste se a fonte pixel for muito pequena */
+  line-height: 1.5;
+  padding: 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-secondary);
+  text-shadow: 2px 2px 0 var(--color-primary); /* Sombra dura de pixel */
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+/* --- 2. ELEMENTOS DE LAYOUT (Blocados) --- */
+
+.site-main {
+  background-color: rgba(0, 0, 0, 0.85); /* Fundo semi-transparente ou bloco de cor sólida */
+  padding: 10px;
+  border: 3px solid var(--color-border); /* Borda sólida e grossa */
+  box-shadow: 6px 6px 0 var(--color-text); /* Efeito 3D pixelizado */
+  margin-bottom: 20px;
+}
+
+/* --- 3. LINKS E BOTÕES (Interativos) --- */
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-primary); /* Sublinhado pontilhado */
+}
+
+a:hover {
+  color: var(--color-text);
+  background-color: var(--color-primary); /* Efeito de inversão de cores */
+  border-bottom: 1px dashed var(--color-text);
+}
+
+/* Estilo para botões (ex: formulários, paginação) */
+.button, button, input[type="submit"] {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  border: 3px solid var(--color-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--color-secondary);
+  transition: none; /* Remove qualquer transição suave padrão */
+}
+
+.button:hover, button:hover, input[type="submit"]:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+  box-shadow: 1px 1px 0 var(--color-primary); /* Efeito de "pressionado" */
+}
+
+/* --- 4. IMAGENS E MÍDIA --- */
+/* Simular a baixa resolução ou arte blocada */
+img {
+  max-width: 100%;
+  height: auto;
+  /* Dica: Aplique filtros de pixelização se possível via CSS ou processamento de imagem */
+  image-rendering: pixelated; 
+  border: 2px solid var(--color-border);
+}
+
+/* --- 5. CAMPOS DE FORMULÁRIO --- */
+input[type="text"], input[type="email"], textarea {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+  padding: 5px;
+  font-family: inherit;
+}
